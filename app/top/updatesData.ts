@@ -2,12 +2,13 @@ import { blogPosts } from '../blog/blogInfo';
 import { books } from '../book/readBook';
 import { unreadBooks } from '../book/unReadBook';
 import { presentationEvents } from '../presentation/presentationEventData';
+import { projects } from '../projects/projectsData';
 
 export type Update = {
     id: number;
     title: string;
     date: string;
-    type: 'blog' | 'readBook' | 'unreadBook' | 'presentation';
+    type: 'blog' | 'readBook' | 'unreadBook' | 'presentation' | 'project';
     url?: string;
 };
 
@@ -27,7 +28,7 @@ export const updates: Update[] = (() => {
     const readBookUpdates: Update[] = books
         .filter(book => book.date)
         .map(book => ({
-            id: 0, // 仮のID、後で一意に割り当てる
+            id: 0,
             title: `読み終わりました: ${book.title}`,
             date: book.date!,
             type: 'readBook',
@@ -37,7 +38,7 @@ export const updates: Update[] = (() => {
     const unreadBookUpdates: Update[] = unreadBooks
         .filter(book => book.date)
         .map(book => ({
-            id: 0, // 仮のID、後で一意に割り当てる
+            id: 0,
             title: `購入して積読に追加: ${book.title}`,
             date: book.date!,
             type: 'unreadBook',
@@ -52,11 +53,24 @@ export const updates: Update[] = (() => {
         url: event.url
     }));
 
-    const allUpdates = [...blogUpdates, ...readBookUpdates, ...unreadBookUpdates, ...presentationUpdates];
+    const projectUpdates: Update[] = projects.map(project => ({
+        id: 0,
+        title: `公開・更新: ${project.name}`,
+        date: project.updatedAt,
+        type: 'project',
+        url: project.url
+    }));
+
+    const allUpdates = [
+        ...blogUpdates,
+        ...readBookUpdates,
+        ...unreadBookUpdates,
+        ...presentationUpdates,
+        ...projectUpdates
+    ];
 
     allUpdates.sort((a, b) => parseDate(b.date) - parseDate(a.date));
 
-    // 一意のIDを割り当てる
     allUpdates.forEach((update, index) => {
         update.id = index + 1;
     });

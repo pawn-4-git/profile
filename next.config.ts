@@ -1,13 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-module.exports = {
-  experimental: {
-    missingSuspenseWithCSRBailout: false,
+  basePath: "/profile",
+  images: {
+    unoptimized: true,
   },
-}
+};
 
 export default nextConfig;

@@ -8,6 +8,7 @@ export type PresentationEvent = {
 };
 
 export const presentationEvents: PresentationEvent[] = [
+    { id: 20260219, title: '渋谷でビール片手にLT会！ ※初心者大歓迎', date: '2026-02-19', url: "https://re-shine.connpass.com/event/380486/", slideUrl: "https://speakerdeck.com/pawn_4_s/antigravitydexing-tutakai-fa-xiao-lu-hua", thumbnailUrl: 'https://media.connpass.com/thumbs/8e/13/8e136c5d60a53ae405b10bcb9a88511a.png' },
     { id: 20251110, title: 'Hello LT world『みんなで語る！好きと学びのアウトプット LT Night』', date: '2025-11-10', url: "https://findy.connpass.com/event/372581/", slideUrl: "https://speakerdeck.com/pawn_4_s/autopututowoji-sok-surutamenisitakoto", thumbnailUrl: 'https://media.connpass.com/thumbs/03/98/039897287e80788d33960d519e9f6cf3.png' },
     { id: 20251030, title: '【AWS】AWS10分LT会 - vol.7', date: '2025-10-30', url: "https://aws-likers.connpass.com/event/370773/", slideUrl: "", thumbnailUrl: '' },
     { id: 20250922, title: '池袋最高！池袋LT会※誰でも歓迎', date: '2025-09-22', url: "https://sysmac.connpass.com/event/366195/" },

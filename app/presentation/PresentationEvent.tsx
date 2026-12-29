@@ -1,95 +1,81 @@
-import React from 'react';
-import Image from 'next/image';
-import { PresentationEvent, presentationEvents } from './presentationEventData';
+import React from "react";
+import Image from "next/image";
+import { presentationEvents } from "./presentationEventData";
 
-const LatestUpdates: React.FC = () => {
-    const cardStyle: React.CSSProperties = {
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        marginBottom: '16px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-        listStyleType: 'none',
-        overflow: 'hidden'
-    };
+const PresentationEventList: React.FC = () => {
+  return (
+    <section className="flex flex-col gap-8">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">
+          Presentations
+        </h1>
+        <p className="mt-2 text-sm text-foreground-muted">
+          勉強会・LT会での登壇履歴と発表資料（全 {presentationEvents.length} 件）
+        </p>
+      </div>
 
-    const contentStyle: React.CSSProperties = {
-        padding: '16px',
-    };
-
-    const titleStyle: React.CSSProperties = {
-        fontSize: '1.2em',
-        fontWeight: 'bold',
-        marginBottom: '12px',
-    };
-
-    const mediaContainerStyle: React.CSSProperties = {
-        display: 'flex',
-        alignItems: 'flex-start',
-    };
-
-    const imageStyle: React.CSSProperties = {
-        height: '120px',
-        width: 'auto',
-        objectFit: 'contain',
-        objectPosition: 'left',
-        borderRadius: '4px',
-        marginRight: '16px',
-    };
-
-    const infoContainerStyle: React.CSSProperties = {
-        display: 'flex',
-        flexDirection: 'column',
-    };
-
-    const dateStyle: React.CSSProperties = {
-        color: '#666',
-        fontSize: '0.9em',
-        marginBottom: '8px',
-    };
-
-    const slideLinkStyle: React.CSSProperties = {
-        display: 'inline-block',
-    };
-
-    return (
-        <section>
-            <h2>登壇情報</h2>
-            <ul>
-                {presentationEvents.map((presentationEvent) => (
-                    <li key={presentationEvent.id} style={cardStyle}>
-                        <div style={contentStyle}>
-                            <a href={presentationEvent.url} style={{ textDecoration: 'none', color: 'inherit' }}>
-                                <div style={titleStyle}>{presentationEvent.title}</div>
-                            </a>
-                            <div style={mediaContainerStyle}>
-                                {presentationEvent.thumbnailUrl && presentationEvent.thumbnailUrl.length > 0 && (
-                                    <a href={presentationEvent.url}>
-                                        <Image
-                                            src={presentationEvent.thumbnailUrl}
-                                            alt={presentationEvent.title}
-                                            width={500}
-                                            height={300}
-                                            style={imageStyle}
-                                        />
-                                    </a>
-                                )}
-                                <div style={infoContainerStyle}>
-                                    <time style={dateStyle}>開催日: {presentationEvent.date}</time>
-                                    {presentationEvent.slideUrl && presentationEvent.slideUrl.length > 0 && (
-                                        <div style={slideLinkStyle}>
-                                            <a href={presentationEvent.slideUrl} target="_blank" rel="noopener noreferrer">
-                                                登壇資料
-                                            </a>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                ))}
-            </ul>
-        </section>
-    );
+      <ul className="grid grid-cols-1 gap-4">
+        {presentationEvents.map((event) => (
+          <li
+            key={event.id}
+            className="rounded-2xl border border-border-subtle bg-surface p-5 hover:border-accent transition-colors"
+          >
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
+              {event.thumbnailUrl && (
+                <a
+                  href={event.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-44 aspect-[16/10] shrink-0 overflow-hidden rounded-xl bg-surface-muted border border-border-subtle"
+                >
+                  <Image
+                    src={event.thumbnailUrl}
+                    alt={event.title}
+                    width={320}
+                    height={200}
+                    className="w-full h-full object-cover"
+                  />
+                </a>
+              )}
+              <div className="flex-1 min-w-0 flex flex-col gap-2">
+                <time className="font-mono text-xs text-foreground-muted">
+                  開催日: {event.date}
+                </time>
+                <a
+                  href={event.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lg font-semibold leading-snug text-foreground hover:text-accent transition-colors"
+                >
+                  {event.title}
+                </a>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <a
+                    href={event.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-lg border border-border-subtle bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+                  >
+                    イベントページ
+                  </a>
+                  {event.slideUrl && (
+                    <a
+                      href={event.slideUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center rounded-lg bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent-foreground hover:opacity-90 transition-opacity"
+                    >
+                      登壇資料を見る
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 };
 
-export default LatestUpdates;
+export default PresentationEventList;
